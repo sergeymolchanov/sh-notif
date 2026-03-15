@@ -1,9 +1,15 @@
-from lxmfbot import LXMFBot
+from lxmfservice import LXMFService
+from mqttservice import MQTTService
 
-bot = LXMFBot("CastleBOT")
+import time
 
-@bot.received
-def echo_msg(msg):
-    msg.reply(msg.content)
+lxmf = LXMFService()
+lxmf.run()
 
-bot.run()
+
+mqtt = MQTTService()
+mqtt.run()
+
+time.sleep(100000)
+print("stop")
+mqtt.join()
