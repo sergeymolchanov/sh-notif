@@ -1,0 +1,5 @@
+{
+  "mqtt_user": "admin",
+  "mqtt_password": "",
+  "mqtt_address": "localhost"
+}

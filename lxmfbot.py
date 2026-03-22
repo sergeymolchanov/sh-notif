@@ -1,5 +1,6 @@
 import os, time
 import RNS
+import threading
 from   LXMF    import LXMRouter, LXMessage
 from   appdirs import AppDirs
 from   queue   import Queue
@@ -14,6 +15,7 @@ class LXMFBot:
     receipts = []
     queue = Queue(maxsize = 5)
     announce_time = 360
+    stop_flag = threading.Event()
 
     def __init__(self, name='LXMFBot', announce=360, announce_immediately=False):
 
@@ -113,7 +115,7 @@ class LXMFBot:
     
     def run(self, delay=10):
         RNS.log(f'LXMF Bot `{self.name}` reporting for duty and awaiting messages...', RNS.LOG_INFO)
-        while True:
+        while not self.stop_flag.is_set():
             for i in list(self.queue.queue):
                 lxm = self.queue.get()
                 self.router.handle_outbound(lxm)

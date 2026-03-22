@@ -17,6 +17,7 @@ class LXMFService:
         msg.reply(msg.content)
 
     def join(self):
+        self.bot.stop_flag.set()
         self.thread.join()
 
     def send(self, text):

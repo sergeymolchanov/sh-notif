@@ -1,0 +1,64 @@
+{
+  "channels": [
+    {
+      "topic": "/home/hardware/contact/garage/move/state",
+      "fireIfGuardMode": [
+        "Normal",
+        "Secured"
+      ],
+      "screenshot": ["rtsp://admin:51248poi@192.168.243.56:554/ISAPI/Streaming/Channels/101"],
+      "notificationMessage": "Движение в гараже"
+    },
+    {
+      "topic": "/home/hardware/contact/street/move/state",
+      "screenshot": [
+        "rtsp://admin:51248poi@192.168.243.58:554/cam/realmonitor?channel=1&subtype=0",
+        "rtsp://admin:51248poi@192.168.243.59:554/ISAPI/Streaming/Channels/101",
+        "rtsp://admin:51248poi@192.168.243.56:554/ISAPI/Streaming/Channels/101"]
+    },
+    {
+      "topic": "/home/service/roller/error/{num}/state",
+      "notificationMessage": "Ошибка роллета {num}: [NotLocked=Нет контроля закрытия,NotUnlocked=Не открыт,Forced=Взлом]"
+    },
+    {
+      "topic": "/home/service/guard/mode/state",
+      "notificationMessage": "Охрана: [Normal=Обычный,Open=Открыто,Secured=Под охраной]"
+    },
+    {
+      "topic": "/home/hardware/relay/alarm/internal/command",
+      "notificationMessage": "[ON=Тревога!,OFF=Отмена тревоги]"
+    },
+    {
+      "topic": "/home/hardware/relay/alarm/call/command",
+      "notificationMessage": "[ON=ВЫЗОВ ГРУППЫ,OFF=Отмена вызова группы]"
+    },
+    {
+      "topic": "/home/service/guard/uncontrolled/state",
+      "notificationMessage": "Нет контроля контактов: {message}"
+    },
+    {
+      "topic": "/home/service/guard/alarm/state",
+      "notificationMessage": "Взлом контактов: {message}"
+    },
+    {
+      "topic": "/home/service/guard/masked/state",
+      "notificationMessage": "Маскировано: {message}"
+    },
+    {
+      "topic": "/home/hardware/contact/power/exists/external/l1/state",
+      "notificationMessage": "[OFF=Появилось внешнее питание 220,ON=Пропало внешнее питание 220]"
+    },
+    {
+      "topic": "/home/hardware/contact/power/exists/external/full/state",
+      "notificationMessage": "[OFF=Появилось внешнее питание 380,ON=Пропало внешнее питание 380]"
+    },
+    {
+      "topic": "/home/hardware/contact/power/exists/internal/state",
+      "notificationMessage": "[OFF=Появилось внутренее питание,ON=Пропало внутренее питание]"
+    },
+    {
+      "topic": "/home/hardware/io/{num}/state",
+      "notificationMessage": "Контроллер {num}: [0=Связь пропала,1=Связь появилась]"
+    }
+  ]
+}

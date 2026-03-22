@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  sh-notif:
+    image: repo.dev.swarf.ru/sh-notificator
+    volumes:
+      - ./conf:/usr/src/app/conf:ro
+      - ~/.reticulum/config:/root/.reticulum/config:ro
+      - reticulum-interfaces:/root/.reticulum/interfaces
+      - reticulum-storage:/root/.reticulum/storage
+    restart: always
+
+volumes:
+  reticulum-interfaces:
+  reticulum-storage:
