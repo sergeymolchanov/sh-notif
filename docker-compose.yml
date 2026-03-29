@@ -5,9 +5,11 @@ services:
     image: repo.dev.swarf.ru/sh-notificator
     volumes:
       - ./conf:/usr/src/app/conf:ro
-      - ~/.reticulum/config:/root/.reticulum/config:ro
+      - ./rnsd_config:/root/.reticulum/config:ro
       - reticulum-interfaces:/root/.reticulum/interfaces
       - reticulum-storage:/root/.reticulum/storage
+    extra_hosts:
+      - "host.docker.internal:192.168.242.251"
     restart: always
 
 volumes:

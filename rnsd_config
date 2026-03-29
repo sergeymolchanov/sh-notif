@@ -1,0 +1,18 @@
+[reticulum]
+  enable_transport = False
+  share_instance = No
+  instance_name = default
+  discover_interfaces = No
+  panic_on_interface_error = No
+
+[logging]
+  loglevel = 4
+
+[interfaces]
+  [[Host Gateway]]
+    type = TCPClientInterface
+    enabled = yes
+    target_host=molchanov.cc
+    target_port=4242
+    network_name = sm_net
+    passphrase = vNq8SKl8yy1KkmF6
