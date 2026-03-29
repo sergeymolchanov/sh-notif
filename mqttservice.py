@@ -1,13 +1,14 @@
 import threading
+
 import logging
+logger = logging.getLogger(__name__)
+
 import time
 from queue import Queue
 from dataclasses import dataclass
 
 import paho.mqtt.client as mqtt
 
-logger = logging.getLogger(__name__)
-logging.basicConfig(level=logging.INFO)
 
 @dataclass
 class ReceivedMessage:
@@ -47,10 +48,10 @@ class MQTTService:
                 self.client.on_disconnect = self.on_disconnect
                 self.client.on_message = self.on_message
 
-                self.client.reconnect_delay_set(min_delay=1, max_delay=3)
+                self.client.reconnect_delay_set(min_delay=1, max_delay=120)
                 self.client.username_pw_set(username=self.config["mqtt_user"], password=self.config["mqtt_password"])
 
-                rc = self.client.connect(self.config["mqtt_address"], 1883, keepalive=3)
+                rc = self.client.connect(self.config["mqtt_address"], 1883, keepalive=60)
                 if rc == mqtt.MQTT_ERR_SUCCESS:
                     self.client.loop_start()
             except:

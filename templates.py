@@ -48,7 +48,6 @@ class MessageTemplates:
             else:
                 topic_match_idx.append(i)
 
-
         self.templates.append(MessageTemplate(topic, topic_match_idx, notification_message, has_condition, condition_dict, variables_dict))
 
     @staticmethod

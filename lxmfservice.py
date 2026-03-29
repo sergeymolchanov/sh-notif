@@ -2,6 +2,9 @@ import threading
 
 from lxmfbot import LXMFBot
 
+import logging
+logger = logging.getLogger(__name__)
+
 class LXMFService:
 
     def __init__(self):
@@ -13,7 +16,7 @@ class LXMFService:
         self.thread.start()
 
     def on_receive(self, msg):
-        print(f" Received message from {msg.sender}: {msg.content}")
+        logger.info(f" Received message from {msg.sender}: {msg.content}")
         msg.reply(msg.content)
 
     def join(self):
